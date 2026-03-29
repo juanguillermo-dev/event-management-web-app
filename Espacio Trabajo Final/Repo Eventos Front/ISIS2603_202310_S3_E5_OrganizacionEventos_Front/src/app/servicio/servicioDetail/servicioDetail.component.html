@@ -1,0 +1,35 @@
+<div class="container-fluid">
+  <p class="h3 p-3">{{ servicioDetail.nombre }}</p>
+  <div class="row">
+    <div class="col-2">
+      <div class="thumb">
+        <img
+          class="img-fluid"
+          src="{{ servicioDetail.imagenURL }}"
+          alt="{{ servicioDetail.nombre }}"
+        />
+      </div>
+    </div>
+    <div class="col">
+      <dl>
+        <dt >Proveedores</dt>
+        <dd class="caption" *ngFor="let proveedor of servicioDetail.proveedores">
+           {{ proveedor.nombre }}
+        </dd>
+
+        <dt>Tipo de servicio</dt>
+        <dd>{{ servicioDetail.tipoServicio }}</dd>
+
+        <hr />
+
+        <dt>Precio</dt>
+        <dd>{{ servicioDetail.precio }}</dd>
+
+
+
+        <dt class="bold">Descripción</dt>
+        <dd>{{ servicioDetail.descripcion }}</dd>
+      </dl>
+    </div>
+  </div>
+</div>

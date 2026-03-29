@@ -1,0 +1,25 @@
+<div class="container-fluid">
+  <p class="h3 p-3">{{ paqueteDetail.nombre }}</p>
+  <div class="row">
+    <div class="col-2">
+      <div class="thumb">
+        <img
+          class="img-fluid"
+          src="{{ paqueteDetail.imagenURL }}"
+          alt="{{ paqueteDetail.nombre }}"
+        />
+      </div>
+    </div>
+    <div class="col">
+      <dl>
+        <dt>Servicios</dt>
+        <dd class="caption" *ngFor="let servicio of paqueteDetail.servicios">
+          {{ servicio.nombre }}
+        </dd>
+        <dt>Precio en COP: </dt>
+        <dd>{{ paqueteDetail.precio }}</dd>
+      </dl>
+    </div>
+  </div>
+  <button class="btn btn-primary mt-3" routerLink="/paquetes/list">Back</button>
+</div>

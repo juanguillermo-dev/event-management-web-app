@@ -1,0 +1,27 @@
+<div *ngIf="selected">
+  <app-proveedorDetail [proveedorDetail]="selectedProveedor"></app-proveedorDetail>
+ </div>
+
+ <hr />
+
+ <div class="container-fluid">
+  <div class="row">
+    <div *ngFor="let proveedor of proveedores" class="col mb-2">
+      <div class="card p-2" style="width: 15rem; height: 15rem">
+        <img
+          class="card-img-top"
+          src="{{proveedor.imagenUrl}}"
+          alt="{{ proveedor.nombre }}"
+          (click)="onSelected(proveedor)"
+        />
+        <div class="card-body">
+          <h5 class="card-title">{{ proveedor.nombre }}</h5>
+
+        </div>
+      </div>
+    </div>
+  </div>
+ </div>
+
+
+

@@ -1,0 +1,15 @@
+
+.navbar-nav .nav-link {
+  box-shadow: 0 2px 5px rgba(255, 23, 23, 0.084); /* Agrega una sombra */
+  transition: box-shadow 0.3s ease; /* Agrega una transición suave */
+  border-radius: 10px;
+
+}
+
+.navbar-nav .nav-link:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Cambia la sombra en el estado hover */
+}
+
+.navbar-nav .nav-item {
+  margin-left: 20px;
+}

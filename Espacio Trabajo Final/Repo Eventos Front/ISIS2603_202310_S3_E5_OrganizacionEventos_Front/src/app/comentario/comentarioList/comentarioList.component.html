@@ -1,0 +1,23 @@
+<div class="col" *ngIf="selected">
+  <app-comentarioDetail [comentarioDetail]="selectedComentario"></app-comentarioDetail>
+</div>
+
+
+<p>Ingrese el id del proveedor para el cual quiere conocer sus comentarios (Presionar enter):</p>
+<input #box
+  (keyup.enter)="setupComentarios(box.value)" >
+
+
+<div class="container-fluid">
+  <div id="listaComentarios" class="row">
+    <div class="col mb-2" style="width: 5rem; height: 5rem" *ngFor="let comentario of comentarios">
+      <div class="card p-2" style="width: 15rem; height: 4rem" (click) = "onSelectedComentario(comentario)">
+        <div class="card-body">
+
+          <h5 class="card-title">Titulo: {{ comentario.titulo }}</h5>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

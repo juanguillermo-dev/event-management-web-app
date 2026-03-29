@@ -1,0 +1,695 @@
+{
+	"info": {
+		"_postman_id": "fac471da-23d2-4c1b-aaa6-9a95e7615747",
+		"name": "ProveedorUbicacion",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "26208997",
+		"_collection_link": "https://universal-astronaut-66588.postman.co/workspace/New-Team-Workspace~65b465e2-b2e5-4773-9b22-f4ec09f7fdbd/collection/26208997-fac471da-23d2-4c1b-aaa6-9a95e7615747?action=share&creator=26208997&source=collection_link"
+	},
+	"item": [
+		{
+			"name": "Create una Ubicacion",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()",
+							"pm.environment.set(\"ubicacion_id\", data.id);",
+							"",
+							"pm.test(\"Status code is 201\", function () {",
+							"   pm.response.to.have.status(201);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n   \"latitud\": 10.40144457135634,\n    \"longitud\": 9.314150918740139\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/ubicaciones",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"ubicaciones"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create un Proveedor",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()",
+							"pm.environment.set(\"proveedor_id\", data.id);",
+							"",
+							"pm.test(\"Status code is 201\", function () {",
+							"   pm.response.to.have.status(201);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"nombre\":\"McDunalds\",\n    \"descripcion\":\"Es una red de restaurantes de comida rapida alrededor del mundo especializada en la venta de hamburguesas, papas fritas y bebidas efervescentes que, además adhieren platillos segun el entorno en donde se encuentre.\",\n    \"tipoProveedor\": \"Comida.\",\n    \"imagenUrl\": \"https://media-cdn.tripadvisor.com/media/photo-s/11/54/2e/13/wok.jpg\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/proveedores",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"proveedores"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Create un Proveedor",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nombre\":\"McDunalds\",\n    \"descripción\":\"Es una red de restaurantes de comida rápida alrededor del mundo especializada en la venta de hamburguesas, papas fritas y bebidas efervescentes que, además adhieren platillos según el entorno en donde se encuentre.\",\n    \"tipoProveedor\": \"Comida.\",\n    \"imagenUrl:\":\"https://img.freepik.com/foto-gratis/replicas-comida-rapida-sobre-fondo-amarillo_23-2148258409.jpg?w=1380&t=st=1678805172~exp=1678805772~hmac=272c2a4a84b13479fa6c1ae3b9407d4d2f881a1913248564c4cac78e19233567\",\n    \"ubicacion\": [],\n    \"comentarios\":[],\n    \"servicios\":[]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/proveedores",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"proveedores"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\":1,\n    \"nombre\":\"McDunalds\",\n    \"descripción\":\"Es una red de restaurantes de comida rápida alrededor del mundo especializada en la venta de hamburguesas, papas fritas y bebidas efervescentes que, además adhieren platillos según el entorno en donde se encuentre.\",\n    \"tipoProveedor\": \"Comida.\",\n    \"imagenUrl:\":\"https://img.freepik.com/foto-gratis/replicas-comida-rapida-sobre-fondo-amarillo_23-2148258409.jpg?w=1380&t=st=1678805172~exp=1678805772~hmac=272c2a4a84b13479fa6c1ae3b9407d4d2f881a1913248564c4cac78e19233567\",\n    \"ubicacion\": [],\n    \"comentarios\":[],\n    \"servicios\":[]\n}"
+				}
+			]
+		},
+		{
+			"name": "Agregar Ubicacion a un Proveedor",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"   pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{   \n   \"latitud\": 10.40144457135634,\n    \"longitud\": 9.314150918740139\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/proveedores/{{proveedor_id}}/ubicaciones/{{ubicacion_id}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"proveedores",
+						"{{proveedor_id}}",
+						"ubicaciones",
+						"{{ubicacion_id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Agregar Ubicacion a un Proveedor",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/proveedores/{{proveedor_id}}/ubicaciones/{{ubicacion_id_1}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"proveedores",
+								"{{proveedor_id}}",
+								"ubicaciones",
+								"{{ubicacion_id_1}}"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": 1,\n    \"nombre\": \"McDunalds\",\n    \"descripción\": \"Es una red de restaurantes de comida rápida alrededor del mundo especializada en la venta de hamburguesas, papas fritas y bebidas efervescentes que, además adhieren platillos según el entorno en donde se encuentre.\",\n    \"tipoProveedor\": \"Comida.\",\n    \"imagenUrl:\": \"https://img.freepik.com/foto-gratis/replicas-comida-rapida-sobre-fondo-amarillo_23-2148258409.jpg?w=1380&t=st=1678805172~exp=1678805772~hmac=272c2a4a84b13479fa6c1ae3b9407d4d2f881a1913248564c4cac78e19233567\",\n    \"comentarios\":[],\n    \"Servicio\": [],\n    \"Ubicacion\":[\n         {\n            \"id\":2,\n            \"latitud\": 10.40144457135634,\n            \"longitud\": 9.314150918740139}\n        ]\n}"
+				}
+			]
+		},
+		{
+			"name": "Agregar una ubicacion que no existe a un proveedor",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {",
+							"   pm.response.to.have.status(404);",
+							"});",
+							"",
+							"pm.test(\"Get expected error message\", function () {",
+							"   var data = pm.response.json();",
+							"   pm.expect(data.apierror.message).to.eql(\"La ubicacion es empty\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/proveedores/{{proveedor_id}}/ubicaciones/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"proveedores",
+						"{{proveedor_id}}",
+						"ubicaciones",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Agregar una ubicacion que no existe a un proveedor",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/proveedores/{{proveedor_id}}/ubicaciones/0",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"proveedores",
+								"{{proveedor_id}}",
+								"ubicaciones",
+								"0"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"apierror\": {\n        \"status\": \"NOT_FOUND\",\n        \"timestamp\": \"21-02-2023 10:15:29\",\n        \"message\": \"Ubicacion not found\"\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Obtener una ubicacion de un proveedor",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"   pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/proveedores/{{proveedor_id}}/ubicaciones/{{ubicacion_id}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"proveedores",
+						"{{proveedor_id}}",
+						"ubicaciones",
+						"{{ubicacion_id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener una ubicacion de un proveedor",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/proveedores/{{proveedor_id}}/ubicaciones/{{ubicacion_id_1}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"proveedores",
+								"{{proveedor_id}}",
+								"ubicaciones",
+								"{{ubicacion_id_1}}"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"id\": 1,\n        \"latitud\": 10.40144457135634,\n        \"longitud\": 9.314150918740139,\n        \"eventos\":[],\n        \"proveedor\": [\n            {\n                \"id\": 2,\n                \"nombre\": \"Wok\",\n                \"descripcion\": \"Restauran de comida asitaica con el mejor sabor del pais\",\n                \"tipoProveedor\": \"Banquete\",\n                \"imagenUrl\": \"https://media-cdn.tripadvisor.com/media/photo-s/11/54/2e/13/wok.jpg\",\n                \"servicios\": [],\n                \"comentarios\": []\n            }\n        ]\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "Obtener una ubicación que no existe de un proveedor",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {",
+							"   pm.response.to.have.status(404);",
+							"});",
+							"",
+							"pm.test(\"Get expected error message\", function () {",
+							"   var data = pm.response.json();",
+							"   pm.expect(data.apierror.message).to.eql(\"Ubicacion not found\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/proveedores/{{proveedor_id}}/ubicaciones/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"proveedores",
+						"{{proveedor_id}}",
+						"ubicaciones",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener una ubicación que no existe de un proveedor",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/proveedores/{{proveedor_id}}/ubicaciones/0",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"proveedores",
+								"{{proveedor_id}}",
+								"ubicaciones",
+								"0"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"apierror\": {\n        \"status\": \"NOT_FOUND\",\n        \"timestamp\": \"21-02-2023 10:01:09\",\n        \"message\": \"Ubicacion not found\"\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Obtener las ubicaciones de un proveedor",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('Number of ubicaciones > ' + 0, function () {",
+							"   var data = pm.response.json()",
+							"   pm.expect(data.length).to.greaterThan(0)",
+							"});",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"   pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/proveedores/{{proveedor_id}}/ubicaciones",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"proveedores",
+						"{{proveedor_id}}",
+						"ubicaciones"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener las ubicaciones de un proveedor",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/proveedores/{{proveedor_id}}/ubicaciones",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"proveedores",
+								"{{proveedor_id}}",
+								"ubicaciones"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"id\": 1,\n        \"latitud\": 4.502947564053249, \n        \"longitud\": -74.06521771897961,\n        \"evento\":[],\n        \"proveedor\":[{\n            \"id\":2,\n            \"nombre\": \"Wok\",\n            \"descripcion\": \"Restauran de comida asitaica con el mejor sabor del pais\",\n            \"tipoProveedor\": \"Banquete\",\n            \"imagenUrl\": \"https://media-cdn.tripadvisor.com/media/photo-s/11/54/2e/13/wok.jpg\",\n            \"comentarios\":[],\n            \"servicios\":[]}\n            ]\n}\n]"
+				}
+			]
+		},
+		{
+			"name": "Borrar una ubicacion de un proveedor",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {",
+							"   pm.response.to.have.status(204);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/proveedores/{{proveedor_id}}/ubicaciones/{{ubicacion_id}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"proveedores",
+						"{{proveedor_id}}",
+						"ubicaciones",
+						"{{ubicacion_id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar una ubicacion de un proveedor",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": ""
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Borrar una ubicacion a un proveedor que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {",
+							"   pm.response.to.have.status(404);",
+							"});",
+							"",
+							"pm.test(\"Get expected error message\", function () {",
+							"   var data = pm.response.json();",
+							"   pm.expect(data.apierror.message).to.eql(\"PROVEEDOR_NOT_FOUND\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/proveedores/0/ubicaciones/{{ubicacion_id}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"proveedores",
+						"0",
+						"ubicaciones",
+						"{{ubicacion_id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar una ubicacion a un proveedor que no existe",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/proveedores/0/ubicaciones/{{ubicacion_id_1}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"proveedores",
+								"0",
+								"ubicaciones",
+								"{{ubicacion_id_1}}"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Borrar una ubicación que no existe a un proveedor",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {",
+							"   pm.response.to.have.status(404);",
+							"});",
+							"",
+							"pm.test(\"Get expected error message\", function () {",
+							"   var data = pm.response.json();",
+							"   pm.expect(data.apierror.message).to.eql(\"UBICACION_NOT_FOUND\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/proveedores/{{proveedor_id}}/ubicaciones/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"proveedores",
+						"{{proveedor_id}}",
+						"ubicaciones",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar una ubicación que no existe a un proveedor",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/proveedores/{{proveedor_id}}/ubicaciones/0",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"proveedores",
+								"{{proveedor_id}}",
+								"ubicaciones",
+								"0"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		}
+	]
+}

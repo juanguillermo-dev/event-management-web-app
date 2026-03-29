@@ -1,0 +1,812 @@
+{
+	"info": {
+		"_postman_id": "15ab398b-b9a3-49f5-bbd2-f0fea9caa40c",
+		"name": "PaqueteServicios Tests",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "26208997",
+		"_collection_link": "https://universal-astronaut-66588.postman.co/workspace/New-Team-Workspace~65b465e2-b2e5-4773-9b22-f4ec09f7fdbd/collection/25533535-15ab398b-b9a3-49f5-bbd2-f0fea9caa40c?action=share&creator=26208997&source=collection_link"
+	},
+	"item": [
+		{
+			"name": "Crear un paquete",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.environment.set(\"paquete_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "\r\n{\r\n    \"nombre\": \"Boda Rose Gold\",\r\n    \"imagenURL\": \"https://i.pinimg.com/550x/b9/b3/17/b9b3170f5ec23753261058e3306e33d3.jpg\",\r\n    \"precio\": 100000\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/paquetes",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"paquetes"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear un paquete",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "\r\n{\r\n    \"nombre\": \"Boda Rose Gold\",\r\n    \"imagenURL\": \"https://i.pinimg.com/550x/b9/b3/17/b9b3170f5ec23753261058e3306e33d3.jpg\",\r\n    \"precio\": 100000\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/paquetes",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"paquetes"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "\n{\n    \"id\": 1,\n    \"nombre\": \"Boda Rose Gold\",\n    \"imagenURL\": \"https://i.pinimg.com/550x/b9/b3/17/b9b3170f5ec23753261058e3306e33d3.jpg\",\n    \"precio\": 100000\n}"
+				}
+			]
+		},
+		{
+			"name": "Crear un paquete 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.environment.set(\"paquete_id_2\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "\r\n{\r\n    \"nombre\": \"Boda Rose Gold\",\r\n    \"imagenURL\": \"https://i.pinimg.com/550x/b9/b3/17/b9b3170f5ec23753261058e3306e33d3.jpg\",\r\n    \"precio\": 100000\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/paquetes",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"paquetes"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear un paquete 2",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "\r\n{\r\n    \"nombre\": \"Boda Rose Gold\",\r\n    \"imagenURL\": \"https://i.pinimg.com/550x/b9/b3/17/b9b3170f5ec23753261058e3306e33d3.jpg\",\r\n    \"precio\": 100000\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/paquetes",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"paquetes"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "\n{\n    \"id\": 1,\n    \"nombre\": \"Boda Rose Gold\",\n    \"imagenURL\": \"https://i.pinimg.com/550x/b9/b3/17/b9b3170f5ec23753261058e3306e33d3.jpg\",\n    \"precio\": 100000\n}"
+				}
+			]
+		},
+		{
+			"name": "Crear un servicio",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.environment.set(\"servicio_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Comida Asiatica\",\r\n    \"tipoServicio\": \"Banquete\",\r\n    \"precio\": 10000000,\r\n    \"descripcion\": \"Menu de Comida Asitica de alta cocina reconocido a nivel nacional para 50 personas\",\r\n    \"imagenURL\": \"https://www.crearmas.com/wp-content/uploads/2018/11/banner-curiosidades-asia-1.jpg\",\r\n    \"proveedores\":{{proveedor_id}},\r\n    \"paquetes\":[]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/servicios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"servicios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear un servicio",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nombre\": \"Comida Asiatica\",\r\n    \"tipoServicio\": \"Banquete\",\r\n    \"precio\": 10000000,\r\n    \"descripcion\": \"Menu de Comida Asitica de alta cocina reconocido a nivel nacional para 50 personas\",\r\n    \"imagenURL\": \"https://www.crearmas.com/wp-content/uploads/2018/11/banner-curiosidades-asia-1.jpg\",\r\n    \"proveedores\":{{proveedor_id}},\r\n    \"paquetes\":[]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/servicios",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"servicios"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Crear un servicio 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.environment.set(\"servicio_id_2\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "\r\n{\r\n    \"nombre\": \"Comida Asiatica\",\r\n    \"tipoServicio\": \"Banquete\",\r\n    \"precio\": 10000000,\r\n    \"descripcion\": \"Menu de Comida Asitica de alta cocina reconocido a nivel nacional para 50 personas\",\r\n    \"imagenURL\": \"https://www.crearmas.com/wp-content/uploads/2018/11/banner-curiosidades-asia-1.jpg\",\r\n    \"proveedores\":{{proveedor_id}},\r\n    \"paquetes\":[]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/servicios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"servicios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear un servicio 2",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nombre\": \"Comida Asiatica\",\r\n    \"tipoServicio\": \"Banquete\",\r\n    \"precio\": 10000000,\r\n    \"descripcion\": \"Menu de Comida Asitica de alta cocina reconocido a nivel nacional para 50 personas\",\r\n    \"imagenURL\": \"https://www.crearmas.com/wp-content/uploads/2018/11/banner-curiosidades-asia-1.jpg\",\r\n    \"proveedores\":{{proveedor_id}},\r\n    \"paquetes\":[]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/servicios",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"servicios"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Agregar un servicio que no existe a un paquete",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"SERVICIO_NOT_FOUND\");\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/paquetes/{{paquete_id_1}}/servicios/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"paquetes",
+						"{{paquete_id_1}}",
+						"servicios",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Agregar un servicio que no existe a un paquete",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/paquetes/{{paquete_id_1}}/servicios/0",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"paquetes",
+								"{{paquete_id_1}}",
+								"servicios",
+								"0"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"apierror\": {\n        \"status\": \"NOT_FOUND\",\n        \"timestamp\": \"21-02-2023 10:15:29\",\n        \"message\": \"SERVICIO_NOT_FOUND\"\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Obtener un servicio que no existe de un paquete",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"SERVICIO_NOT_FOUND\");\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/paquetes/{{paquete_id_1}}/servicios/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"paquetes",
+						"{{paquete_id_1}}",
+						"servicios",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener un servicio que no existe de un paquete",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/paquetes/{{paquete_id_1}}/servicios/0",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"paquetes",
+								"{{paquete_id_1}}",
+								"servicios",
+								"0"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"apierror\": {\n        \"status\": \"NOT_FOUND\",\n        \"timestamp\": \"21-02-2023 10:17:39\",\n        \"message\": \"El servicio con el id dado no fue encontrado.\"\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Borrar un servicio",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"tests[\"No genera error en el Delete\"] = responseCode.code === 204;"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/servicios/{{servicio_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"servicios",
+						"{{servicio_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un servicio",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/servicios/{{servicio_id_1}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"servicios",
+								"{{servicio_id_1}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Borrar un servicio 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"tests[\"No genera error en el Delete\"] = responseCode.code === 204;"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/servicios/{{servicio_id_2}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"servicios",
+						"{{servicio_id_2}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un servicio 2",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/servicios/{{servicio_id_2}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"servicios",
+								"{{servicio_id_2}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Borrar un paquete",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/paquetes/{{paquete_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"paquetes",
+						"{{paquete_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un paquete",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/paquetes/{{paquete_id_1}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"paquetes",
+								"{{paquete_id_1}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Borrar un paquete 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/paquetes/{{paquete_id_2}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"paquetes",
+						"{{paquete_id_2}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un paquete 2",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/paquetes/{{paquete_id_2}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"paquetes",
+								"{{paquete_id_2}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		}
+	]
+}

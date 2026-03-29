@@ -1,0 +1,56 @@
+<div *ngIf="selectedServicio">
+  <app-servicioDetail [servicioDetail]="selectedServicio"></app-servicioDetail>
+</div>
+
+<ol class="filters">
+  <li>
+    <label for="Todos" (click)="filtrarServicios('Todos')">
+      <input type="radio" id="Todos" name="categories" value="Todos" [checked]="selectedCategory === 'Todos'">
+      Todos
+    </label>
+  </li>
+  <li>
+    <label for="lugar" (click)="filtrarServicios('Lugar')">
+      <input type="radio" id="Lugar" name="categories" value="Lugar" [checked]="selectedCategory === 'Lugar'">
+      Lugar
+    </label>
+  </li>
+  <li>
+    <label for="Catering" (click)="filtrarServicios('Catering')">
+      <input type="radio" id="Catering" name="categories" value="Catering" [checked]="selectedCategory === 'Catering'">
+      Catering
+    </label>
+  </li>
+  <li>
+    <label for="Vestuario" (click)="filtrarServicios('Vestuario')">
+      <input type="radio" id="Vestuario" name="categories" value="Vestuario" [checked]="selectedCategory === 'Vestuario'">
+      Vestuario
+    </label>
+  </li>
+  <li>
+    <label for="Ambientacion" (click)="filtrarServicios('Ambientación')">
+      <input type="radio" id="ambientacion" name="categories" value="Ambientación" [checked]="selectedCategory === 'Ambientación'">
+      Ambientacion
+    </label>
+  </li>
+</ol>
+
+<hr />
+
+<div class="projcard-container">
+  <div *ngFor="let servicio of servicios" class="projcard projcard-blue" [attr.data-category]="servicio.tipoServicio"
+    (click)="toggleSelected(servicio)" [ngClass]="{ 'selected-card': servicio === selectedServicio }">
+    <div class="projcard-innerbox">
+      <img class="projcard-img" src="{{ servicio.imagenURL }}" alt="{{ servicio.nombre }}" />
+      <div class="projcard-textbox">
+        <div class="projcard-title">{{ servicio.nombre }}</div>
+        <div class="projcard-subtitle">${{ servicio.precio }}</div>
+        <div class="projcard-bar"></div>
+        <div class="projcard-description">{{ servicio.descripcion }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+

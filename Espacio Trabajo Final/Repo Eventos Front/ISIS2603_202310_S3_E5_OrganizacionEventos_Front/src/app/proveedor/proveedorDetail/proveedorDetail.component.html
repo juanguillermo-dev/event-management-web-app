@@ -1,0 +1,48 @@
+<div class="container-fluid">
+  <p class="h3 p-3">{{ proveedorDetail.nombre }}</p>
+  <div class="row">
+    <div class="col-2">
+      <div class="thumb">
+        <img
+          class="img-fluid"
+          [src]="proveedorDetail.imagenUrl"
+          [alt]="proveedorDetail.nombre"
+        />
+      </div>
+    </div>
+    <dl>
+      <dt>Servicios</dt>
+      <dd class="caption" *ngFor="let servicio of proveedorDetail.servicios">
+        {{ servicio.nombre }}
+      </dd>
+      <dt>Tipo de Proveedor</dt>
+      <dd>{{ proveedorDetail.tipoProveedor }}</dd>
+      <dt class="bold">Descripción del proveedor</dt>
+      <dd>{{ proveedorDetail.descripcion }}</dd>
+    </dl>
+  </div>
+
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-4 mb-2" *ngFor="let comentario of proveedorDetail.comentarios">
+        <div class="card p-2" style="width: 25rem; height: 25rem">
+          <div class="card-body">
+            <h5 class="card-title">{{ comentario.titulo }}</h5>
+            <p class="card-text">Por: {{ comentario.nombreUsuario }}</p>
+            <p class="card-text">Razón: {{ comentario.descripcion }}</p>
+            <div class="rating">
+              <span *ngFor="let i of [1, 2, 3, 4, 5]" class="fa"
+                    [ngClass]="{'fa-star': i <= comentario.calificacion, 'fa-star-o': i > comentario.calificacion}">
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p>Promedio de calificaciones:</p>
+  <div class="rating-stars">
+    <span class="fa fa-star" *ngFor="let star of getStarsArray(calcularPromedioCalificaciones())"></span>
+  </div>
+</div>
+

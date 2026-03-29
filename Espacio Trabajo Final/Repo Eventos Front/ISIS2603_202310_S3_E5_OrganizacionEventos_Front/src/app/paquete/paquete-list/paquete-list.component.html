@@ -1,0 +1,54 @@
+<hr />
+<h1></h1>
+<BR>
+<BR>
+<div class="container">
+  <h1>Paquetes Dsiponibles</h1>
+  <h1></h1>
+  <BR>
+  <div class="row">
+    <div class="col">
+      <div class="price-input"></div>
+        <div class="filed">
+          <span>Precio Minimo COP: </span>
+          <input type="number" class="input-min" placeholder="min" [(ngModel)]="limMin">
+        </div>
+        <div class="filed">
+          <span>Precio Maximo COP: </span>
+          <input type="number" class="input-max" placeholder="max" [(ngModel)]="limMax">
+        </div>
+      </div>
+    </div>
+  </div>
+  <h1></h1>
+
+  <div *ngIf="selected">
+  <app-paquete-detail [paqueteDetail]="selectedPaquete"></app-paquete-detail>
+</div>
+
+
+ <hr />
+   <h1></h1>
+
+<div class="container-fluid">
+  <div class="row">
+    <div class="col mb-2" *ngFor="let paquete of paquetesFiltrados">
+      <div class="card" style="width: 18rem;">
+        <img
+         class="card-img-top"
+         src="{{ paquete.imagenURL }}"
+         alt="{{ paquete.nombre }}"
+         (click)="onSelected(paquete)"
+        />
+          <div class="card-body">
+            <h5 class="card-title">{{paquete.nombre}}</h5>
+            <p class="card-text">Perfecto para tu evento.</p>
+            <a href="paquetes/{{paquete.id}}" class="btn btn-primary" (click)="onSelected(paquete)">Ver Detalles</a>
+
+          </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

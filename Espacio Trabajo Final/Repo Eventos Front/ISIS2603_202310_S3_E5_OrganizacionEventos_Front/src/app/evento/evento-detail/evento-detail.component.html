@@ -1,0 +1,87 @@
+<div class="container-fluid" id="detalle">
+  <p class="h3 p-3">{{ eventoDetail.nombre }}</p>
+  <div class="row">
+    <div class="col-5">
+      <div class="thumb">
+        <h2 class="h3">{{ eventoDetail.nombre }}</h2>
+        <img
+          class="img-fluid" id="img"
+          src="{{ eventoDetail.imagenURL }}"
+          alt="{{ eventoDetail.nombre }}"
+        />
+      </div>
+    </div>
+    <div class="col-2" id="info">
+      <dl>
+        <dt>Estado</dt>
+        <dd>{{ eventoDetail.estadoDeorganizacion }}</dd>
+        <dt>Gasto</dt>
+        <dd>{{ eventoDetail.gastoAproximado }}</dd>
+        <dt>Fecha del Evento</dt>
+        <dd>{{ eventoDetail.fecha }}</dd>
+        <dt>Numero de Invitados</dt>
+        <dd>{{ eventoDetail.numInvitados }}</dd>
+        <dt>Usuario</dt>
+        <dd>{{ eventoDetail.usuario.nombre }}</dd>
+      </dl>
+    </div>
+
+    <div class="col" id="mapa">
+      <head>
+        <title>Mapa con Coordenadas</title>
+      </head>
+      <body>
+        <iframe
+          #mapaIframe
+          width="500"
+          height="320"
+          frameborder="0"
+          style="border:0"
+          allowfullscreen
+        ></iframe>
+      </body>
+    </div>
+    <div>
+      <p></p>
+    </div>
+    <body>
+      <a class="btn btn-danger" href="javascript:history.back()">Volver a Eventos</a>
+      <p></p>
+    </body>
+    <hr />
+    <div class="container-fluid" id="L">
+      <div class="row">
+        <h2 class="h3">Servicios Asociados</h2>
+        <div class="col-4 mb-2" *ngFor="let servicio of eventoDetail.servicios">
+              <div class="card p-3" style="width: 25rem; height: 26rem">
+                  <img
+                    class="max-height-image"
+                    style="width: 23rem; height: 20rem"
+                    src="{{ servicio.imagenURL}}"
+                    alt="{{ servicio.nombre }}"
+
+                    routerLink="/servicios/{{ servicio.id }}"
+                  />
+                  <div class="card-body">
+                    <h5 class="card-title">{{ servicio.nombre }}</h5>
+                      <p class="card-text">Tipo Servicio: {{ servicio.tipoServicio}}</p>
+
+                  </div>
+               </div>
+          </div>
+       </div>
+       <button class="btn btn-danger"
+                              style=" text-align: center; border-color: #fff;"
+                              routerLink="/servicios/list">
+                        Más Servicios</button>
+      <p></p>
+    </div>
+
+
+    <hr />
+    <head>
+      <title>Botón Atrás</title>
+    </head>
+
+  </div>
+ </div>

@@ -1,0 +1,127 @@
+{
+	"id": "00b2f18c-6786-4862-8572-88b579b722f3",
+	"values": [
+		{
+			"key": "evento_id_1",
+			"value": "1",
+			"enabled": true
+		},
+		{
+			"key": "servicio_id_1",
+			"value": "1",
+			"enabled": true
+		},
+		{
+			"key": "evento_id",
+			"value": "1",
+			"enabled": true
+		},
+		{
+			"key": "servicio_id_2",
+			"value": "2",
+			"enabled": true
+		},
+		{
+			"key": "paquete_id_1",
+			"value": "1",
+			"enabled": true
+		},
+		{
+			"key": "paquete_id_2",
+			"value": "2",
+			"enabled": true
+		},
+		{
+			"key": "proveedor_id_1",
+			"value": "1",
+			"enabled": true
+		},
+		{
+			"key": "usuario_id_1",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "usuario_id",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "ubicacion_id",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "proveedor_id",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "servicio_id",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "evento_id_2",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "usuario_id_2",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "ubicacion_id_1",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "ubicacion_id_2",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "proveedor_id_2",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8999/api",
+			"enabled": true
+		},
+		{
+			"key": "comentario_id",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "comentario_id_1",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		},
+		{
+			"key": "comentario_id_2",
+			"value": "",
+			"type": "any",
+			"enabled": true
+		}
+	],
+	"name": "Globals",
+	"_postman_variable_scope": "globals",
+	"_postman_exported_at": "2023-04-28T20:21:42.022Z",
+	"_postman_exported_using": "Postman/10.13.5"
+}

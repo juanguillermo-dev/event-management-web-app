@@ -1,0 +1,32 @@
+#info{
+  display: flex; /* Activa el modelo de caja flexible */
+  justify-content: center; /* Centra horizontalmente */
+  align-items: center; /* Centra verticalmente */
+  min-height: 100px; /* Establece una altura mínima igual a la altura de la ventana */
+}
+
+#mapa {
+  display: flex; /* Activa el modelo de caja flexible */
+  justify-content: center; /* Centra horizontalmente */
+  align-items: center; /* Centra verticalmente */
+  min-height: 70px; /* Establece una altura mínima igual a la altura de la ventana */
+}
+
+
+.col-5{
+    display: flex; /* Activa el modelo de caja flexible */
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center; /* Centra verticalmente */
+    min-height: 100px; /* Establece una altura mínima igual a la altura de la ventana */
+}
+
+#detalle{
+  margin: auto; /* Centra horizontalmente */
+  max-width: 1300px; /* Establece un ancho máximo */
+  padding: 5px; /* Agrega márgenes izquierdo y derecho */
+}
+
+.max-height-image {
+  max-height: 17rem;
+}
+

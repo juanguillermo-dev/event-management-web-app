@@ -1,0 +1,964 @@
+{
+	"info": {
+		"_postman_id": "88a8f633-4f68-4d48-8407-8a9034c7543f",
+		"name": "ProveedorServicio",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "26208997",
+		"_collection_link": "https://universal-astronaut-66588.postman.co/workspace/New-Team-Workspace~65b465e2-b2e5-4773-9b22-f4ec09f7fdbd/collection/26208997-88a8f633-4f68-4d48-8407-8a9034c7543f?action=share&creator=26208997&source=collection_link"
+	},
+	"item": [
+		{
+			"name": "Crear servicio",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()",
+							"pm.environment.set(\"servicio_id\", data.id);",
+							"",
+							"pm.test(\"Status code is 201\", function () {",
+							"   pm.response.to.have.status(201);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"nombre\": \"Comida Asiatica\",\n    \"tipoServicio\": \"Banquete\",\n    \"precio\": 10000000,\n    \"descripcion\": \"Menu de Comida Asitica de alta cocina reconocido a nivel nacional para 50 personas\",\n    \"imagenUrl\": \"https://www.crearmas.com/wp-content/uploads/2018/11/banner-curiosidades-asia-1.jpg\",\n    \"proveedores\":{{proveedor_id}},\n    \"paquetes\":[]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/servicios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"servicios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Crear servicio",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nombre\": \"Comida Asiatica\",\n    \"tipoServicio\": \"Banquete\",\n    \"precio\": 10000000,\n    \"descripcion\": \"Menu de Comida Asitica de alta cocina reconocido a nivel nacional para 50 personas\",\n    \"imagenUrl\": \"https://www.crearmas.com/wp-content/uploads/2018/11/banner-curiosidades-asia-1.jpg\",\n    \"proveedores\":{{proveedor_id}},\n    \"paquetes\":[]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/servicios",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"servicios"
+							]
+						}
+					},
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": 1,\n        \"nombre\": \"Comida Asiatica\",\n        \"tipoServicio\": \"Banquete\",\n        \"precio\": 10000000,\n        \"descripcion\": \"Menu de Comida Asitica de alta cocina reconocido a nivel nacional para 50 personas\",\n        \"imagenUrl\": \"https://www.crearmas.com/wp-content/uploads/2018/11/banner-curiosidades-asia-1.jpg\",\n        \"paquetes\":[],\n        \"eventos\":[],\n        \"proveedor\":[]\n}"
+				}
+			]
+		},
+		{
+			"name": "Crear Servicio 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()",
+							"pm.environment.set(\"servicio_id_2\", data.id);",
+							"",
+							"pm.test(\"Status code is 201\", function () {",
+							"   pm.response.to.have.status(201);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"nombre\": \"Comida Asiatica\",\n    \"tipoServicio\": \"Banquete\",\n    \"precio\": 10000000,\n    \"descripcion\": \"Menu de Comida Asitica de alta cocina reconocido a nivel nacional para 50 personas\",\n    \"imagenUrl\": \"https://www.crearmas.com/wp-content/uploads/2018/11/banner-curiosidades-asia-1.jpg\",\n    \"proveedores\":{{proveedor_id}},\n    \"paquetes\":[]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/servicios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"servicios"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear Ubicacion",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()",
+							"pm.environment.set(\"ubicacion_id_1\", data.id);",
+							"",
+							"pm.test(\"Status code is 201\", function () {",
+							"   pm.response.to.have.status(201);",
+							"});",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"latitud\": 4.602947564053249, \n    \"longitud\": -74.06521771897961\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/ubicaciones",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"ubicaciones"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Crear Ubicacion 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()",
+							"pm.environment.set(\"ubicacion_id_2\", data.id);",
+							"",
+							"pm.test(\"Status code is 201\", function () {",
+							"   pm.response.to.have.status(201);",
+							"});",
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"latitud\": 4.502947564053249, \n    \"longitud\": -74.06521771897961\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/ubicaciones",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"ubicaciones"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create an Proveedor",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()",
+							"pm.environment.set(\"proveedor_id_1\", data.id);",
+							"",
+							"pm.test(\"Status code is 201\", function () {",
+							"   pm.response.to.have.status(201);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"nombre\":\"McDunalds\",\n    \"descripcion\":\"Es una red de restaurantes de comida rápida alrededor del mundo especializada en la venta de hamburguesas, papas fritas y bebidas efervescentes que, además adhieren platillos según el entorno en donde se encuentre.\",\n    \"tipoProveedor\": \"Comida.\", \n     \"imagenUrl\": \"https://media-cdn.tripadvisor.com/media/photo-s/11/54/2e/13/wok.jpg\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/proveedores",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"proveedores"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Create un Proveedor",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nombre\":\"McDunalds\",\n    \"descripción\":\"Es una red de restaurantes de comida rápida alrededor del mundo especializada en la venta de hamburguesas, papas fritas y bebidas efervescentes que, además adhieren platillos según el entorno en donde se encuentre.\",\n    \"tipoProveedor\": \"Comida/restaurante.\",\n    \"imagenUrl:\":\"https://img.freepik.com/foto-gratis/replicas-comida-rapida-sobre-fondo-amarillo_23-2148258409.jpg?w=1380&t=st=1678805172~exp=1678805772~hmac=272c2a4a84b13479fa6c1ae3b9407d4d2f881a1913248564c4cac78e19233567\"  \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/proveedores",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"proveedores"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": 1,\n    \"nombre\": \"McDunalds\",\n    \"descripción\": \"Es una red de restaurantes de comida rápida alrededor del mundo especializada en la venta de hamburguesas, papas fritas y bebidas efervescentes que, además adhieren platillos según el entorno en donde se encuentre.\",\n    \"tipoProveedor\": \"Comida.\",\n    \"imagenUrl:\": \"https://img.freepik.com/foto-gratis/replicas-comida-rapida-sobre-fondo-amarillo_23-2148258409.jpg?w=1380&t=st=1678805172~exp=1678805772~hmac=272c2a4a84b13479fa6c1ae3b9407d4d2f881a1913248564c4cac78e19233567\",\n    \"Servicio\": {\n            \"nombre\": \"Venta de hamburguesas, papas y bebidas.\",\n            \"tipoServicio\": \"Comida rápida\",\n            \"precio\": 10000000,\n            \"descripción\": \"McDunalds es una cadena de restaurantes de cómida rápida que ofrece la venta de hamburguesas, papas y bebidas a un precio razonable y de manera efectiva y rápida\",\n            \"imagenUrl\": \"https://img.freepik.com/fotos-premium/chica-gafas-sol-ensenando-hamburguesa_1296-105.jpg?w=1800\"},\n    \"Ubicacion\": {\n            \"latitud\": 10.40144457135634,\n            \"longitud\": 9.314150918740139},\n    \"comentario\":[]\n}"
+				}
+			]
+		},
+		{
+			"name": "Agregar Servicio a un Proveedor",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"   pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "",
+						"value": "application/json",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/proveedores/{{proveedor_id}}/servicios/{{servicio_id}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"proveedores",
+						"{{proveedor_id}}",
+						"servicios",
+						"{{servicio_id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Agregar Servicio a un Proveedor",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/proveedores/{{proveedor_id_100}}/servicios/{{servicio_id_100}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"proveedores",
+								"{{proveedor_id_100}}",
+								"servicios",
+								"{{servicio_id_100}}"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": 1,\n    \"nombre\": \"McDunalds\",\n    \"descripción\": \"Es una red de restaurantes de comida rápida alrededor del mundo especializada en la venta de hamburguesas, papas fritas y bebidas efervescentes que, además adhieren platillos según el entorno en donde se encuentre.\",\n    \"tipoProveedor\": \"Comida.\",\n    \"imagenUrl:\": \"https://img.freepik.com/foto-gratis/replicas-comida-rapida-sobre-fondo-amarillo_23-2148258409.jpg?w=1380&t=st=1678805172~exp=1678805772~hmac=272c2a4a84b13479fa6c1ae3b9407d4d2f881a1913248564c4cac78e19233567\",\n    \"Ubicacion\":[\n         {\n            \"latitud\": 10.40144457135634,\n            \"longitud\": 9.314150918740139}\n    ],\n    \"comentarios\":[],\n    \"Servicio\": [\n        {\n            \"id\":2,\n            \"nombre\": \"Venta de hamburguesas, papas y bebidas.\",\n            \"tipoServicio\": \"Comida rápida\",\n            \"precio\": 10000000,\n            \"descripción\": \"McDunalds es una cadena de restaurantes de cómida rápida que ofrece la venta de hamburguesas, papas y bebidas a un precio razonable y de manera efectiva y rápida\",\n            \"imagenUrl\": \"https://img.freepik.com/fotos-premium/chica-gafas-sol-ensenando-hamburguesa_1296-105.jpg?w=1800\"\n            }\n        ]\n}"
+				}
+			]
+		},
+		{
+			"name": "Agregar un servicio que no existe a un proveedor",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {",
+							"   pm.response.to.have.status(404);",
+							"});",
+							"",
+							"pm.test(\"Get expected error message\", function () {",
+							"   var data = pm.response.json();",
+							"   pm.expect(data.apierror.message).to.eql(\"SERVICIO_NOT_FOUND\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/proveedores/{{proveedor_id}}/servicios/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"proveedores",
+						"{{proveedor_id}}",
+						"servicios",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Agregar un servicio que no existe a un proveedor",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/proveedores/{{proveedor_id}}/servicios/0",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"proveedores",
+								"{{proveedor_id}}",
+								"servicios",
+								"0"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"apierror\": {\n        \"status\": \"NOT_FOUND\",\n        \"timestamp\": \"21-02-2023 10:15:29\",\n        \"message\": \"SERVICIO_NOT_FOUND\"\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Obtener un servicio de un proveedor",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"   pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/proveedores/{{proveedor_id}}/servicios/{{servicio_id}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"proveedores",
+						"{{proveedor_id}}",
+						"servicios",
+						"{{servicio_id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener un servicio de un proveedor",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/proveedores/{{proveedor_id}}/servicios/{{servicio_id_1}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"proveedores",
+								"{{proveedor_id}}",
+								"servicios",
+								"{{servicio_id_1}}"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"id\": 1,\n        \"nombre\": \"Comida Asiatica\",\n        \"tipoServicio\": \"Banquete\",\n        \"precio\": 10000000,\n        \"descripcion\": \"Menu de Comida Asitica de alta cocina reconocido a nivel nacional para 50 personas\",\n        \"imagenUrl\": \"https://www.crearmas.com/wp-content/uploads/2018/11/banner-curiosidades-asia-1.jpg\",\n        \"paquetes\":[],\n        \"eventos\":[],\n        \"proveedor\":[{\n            \"id\": 2,\n            \"nombre\": \"Wok\",\n            \"descripcion\": \"Restauran de comida asitaica con el mejor sabor del pais\",\n            \"tipoProveedor\": \"Banquete\",\n            \"imagenUrl\": \"https://media-cdn.tripadvisor.com/media/photo-s/11/54/2e/13/wok.jpg\",\n            \"ubicaciones\": [],\n            \"comentarios\":[]\n        }\n    ]\n}\n]"
+				}
+			]
+		},
+		{
+			"name": "Obtener un servicio que no existe de proveedor",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {",
+							"   pm.response.to.have.status(404);",
+							"});",
+							"",
+							"pm.test(\"Get expected error message\", function () {",
+							"   var data = pm.response.json();",
+							"   pm.expect(data.apierror.message).to.eql(\"SERVICIO_NOT_FOUND\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/proveedores/{{proveedor_id}}/servicios/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"proveedores",
+						"{{proveedor_id}}",
+						"servicios",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener un servicio que no existe de proveedor",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/proveedores/{{proveedor_id}}/servicios/0",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"proveedores",
+								"{{proveedor_id}}",
+								"servicios",
+								"0"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"apierror\": {\n        \"status\": \"NOT_FOUND\",\n        \"timestamp\": \"21-02-2023 10:01:09\",\n        \"message\": \"SERVICIO_NOT_FOUND\"\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Obtener un servicio que no esta asociado a un proveedor",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 412\", function () {",
+							"   pm.response.to.have.status(412);",
+							"});",
+							"",
+							"pm.test(\"Get expected error message\", function () {",
+							"   var data = pm.response.json();",
+							"   pm.expect(data.apierror.message).to.eql(\"The service is not associated to the provider\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/proveedores/{{proveedor_id}}/servicios/{{servicio_id_2}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"proveedores",
+						"{{proveedor_id}}",
+						"servicios",
+						"{{servicio_id_2}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener un servicio que no esta asociado a un proveedor",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/proveedores/{{proveedor_id}}/servicios/{{servicio_id_2}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"proveedores",
+								"{{proveedor_id}}",
+								"servicios",
+								"{{servicio_id_2}}"
+							]
+						}
+					},
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"apierror\": {\n        \"status\": \"PRECONDITION_FAILED\",\n        \"timestamp\": \"21-02-2023 10:19:03\",\n        \"message\": \"The service is not associated to the provider\"\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Obtener los servicios de un proveedor",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('Number of servicios > ' + 0, function () {",
+							"   var data = pm.response.json()",
+							"   pm.expect(data.length).to.greaterThan(0)",
+							"});",
+							"",
+							"pm.test(\"Status code is 200\", function () {",
+							"   pm.response.to.have.status(200);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/proveedores/{{proveedor_id}}/servicios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"proveedores",
+						"{{proveedor_id}}",
+						"servicios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener los servicios de un proveedor",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/proveedores/{{proveedor_id}}/servicios",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"proveedores",
+								"{{proveedor_id}}",
+								"servicios"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json",
+							"name": "Content-Type",
+							"description": "",
+							"type": "text"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"id\": 1,\n        \"nombre\": \"Comida Asiatica\",\n        \"tipoServicio\": \"Banquete\",\n        \"precio\": 10000000,\n        \"descripcion\": \"Menu de Comida Asitica de alta cocina reconocido a nivel nacional para 50 personas\",\n        \"imagenUrl\": \"https://www.crearmas.com/wp-content/uploads/2018/11/banner-curiosidades-asia-1.jpg\",\n        \"paquetes\":[],\n        \"eventos\":[],\n        \"proveedor\":[{\n            \"id\": 2,\n            \"nombre\": \"Wok\",\n            \"descripcion\": \"Restauran de comida asitaica con el mejor sabor del pais\",\n            \"tipoProveedor\": \"Banquete\",\n            \"imagenUrl\": \"https://media-cdn.tripadvisor.com/media/photo-s/11/54/2e/13/wok.jpg\",\n            \"ubicaciones\": [],\n            \"comentarios\":[]\n        }\n    ]\n}\n]"
+				}
+			]
+		},
+		{
+			"name": "Borrar un servicio de un proveedor",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {",
+							"   pm.response.to.have.status(204);",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/proveedores/{{proveedor_id}}/servicios/{{servicio_id_2}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"proveedores",
+						"{{proveedor_id}}",
+						"servicios",
+						"{{servicio_id_2}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un servicio de un proveedor",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/proveedores/{{proveedor_id}}/servicios/{{servicio_id_2}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"proveedores",
+								"{{proveedor_id}}",
+								"servicios",
+								"{{servicio_id_2}}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Borrar un servicio a un proveedor que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {",
+							"   pm.response.to.have.status(404);",
+							"});",
+							"",
+							"pm.test(\"Get expected error message\", function () {",
+							"   var data = pm.response.json();",
+							"   pm.expect(data.apierror.message).to.eql(\"SERVICIO_NOT_FOUND\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/proveedores/0/servicios/{{servicio_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"proveedores",
+						"0",
+						"servicios",
+						"{{servicio_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un servicio a un proveedor que no existe",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/proveedores/0/servicios/{{servicio_id_2}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"proveedores",
+								"0",
+								"servicios",
+								"{{servicio_id_2}}"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Borrar un servicio que no existe de un proveedor",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {",
+							"   pm.response.to.have.status(404);",
+							"});",
+							"",
+							"pm.test(\"Get expected error message\", function () {",
+							"   var data = pm.response.json();",
+							"   pm.expect(data.apierror.message).to.eql(\"SERVICIO_NOT_FOUND\");",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/proveedores/{{proveedor_id}}/servicios/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"proveedores",
+						"{{proveedor_id}}",
+						"servicios",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un servicio que no existe de un proveedor",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/proveedores/{{proveedor_id}}/servicios/0",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"proveedores",
+								"{{proveedor_id}}",
+								"servicios",
+								"0"
+							]
+						}
+					},
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "servicio_id_100",
+			"value": "1"
+		},
+		{
+			"key": "proveedor_id_100",
+			"value": "1"
+		}
+	]
+}

@@ -1,0 +1,1017 @@
+{
+	"info": {
+		"_postman_id": "4335549f-17b6-4a35-a6ff-4bfd7ee65130",
+		"name": "ServicioProveedor",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "26208997",
+		"_collection_link": "https://universal-astronaut-66588.postman.co/workspace/New-Team-Workspace~65b465e2-b2e5-4773-9b22-f4ec09f7fdbd/collection/26350845-4335549f-17b6-4a35-a6ff-4bfd7ee65130?action=share&creator=26208997&source=collection_link"
+	},
+	"item": [
+		{
+			"name": "crear proveedor",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.environment.set(\"proveedor_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \r\n    \"nombre\": \"Colombina S.A\",\r\n    \"tipoProveedor\": \"comidas\",\r\n    \"description\": \"COLOMBINA S.A. tiene cuatro canales de distribución; el canal tradicional que son las tiendas; el canal de autoservicios que son las grandes superficies (supermercados); puntos de venta directos de COLOMBINA S.A. En las principales ciudades de Colombia; y los distribuidores que se encargan de atender los puntos de venta donde la red de distribución propia de la Compañía no tiene cubrimiento.\",\r\n    \"image\": \"https://www.freepng.es/png-7trifj/\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/proveedores",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"proveedores"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "crear proveedor",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nombre\": \"Crepes&Waffles\",\r\n    \"tipoServicio\": \"eventos\",\r\n    \"precio\": \"2500000\",\r\n    \"description\": \"¡Una pizca de amor donde quiera que vayas! En Crepes&Waffles queremos llevar arte transformado alimento a cada lugar. Comunícate con nuestro equipo de eventos para proponer una solución a tu solicitud y poder llevar nuestro carretino a: Ferias, Eventos culturales, Fiestas y Cumpleaños. Información válida únicamente para Colombia.\",\r\n    \"image\": \"https://www.freepng.es/png-7trifj/\"\r\n    \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/proveedores",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"proveedores"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": "\r\n{\r\n    \"id\":1,\r\n    \"nombre\": \"Colombina S.A\",\r\n    \"tipoProveedor\": \"comidas\",\r\n    \"description\": \"COLOMBINA S.A. tiene cuatro canales de distribución; el canal tradicional que son las tiendas; el canal de autoservicios que son las grandes superficies (supermercados); puntos de venta directos de COLOMBINA S.A. En las principales ciudades de Colombia; y los distribuidores que se encargan de atender los puntos de venta donde la red de distribución propia de la Compañía no tiene cubrimiento.,\r\n    \"image\": \"https://www.freepng.es/png-7trifj/\"\r\n}"
+				}
+			]
+		},
+		{
+			"name": "crear proveedor 2",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.environment.set(\"proveedor_id_2\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \r\n    \"nombre\": \"casaTrajes\",\r\n    \"tipoProveedor\": \"trajes\",\r\n    \"description\": \"trajes de calidad\",\r\n    \"image\": \"\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/proveedores",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"proveedores"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "crear proveedor",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"nombre\": \"Crepes&Waffles\",\r\n    \"tipoServicio\": \"eventos\",\r\n    \"precio\": \"2500000\",\r\n    \"description\": \"¡Una pizca de amor donde quiera que vayas! En Crepes&Waffles queremos llevar arte transformado alimento a cada lugar. Comunícate con nuestro equipo de eventos para proponer una solución a tu solicitud y poder llevar nuestro carretino a: Ferias, Eventos culturales, Fiestas y Cumpleaños. Información válida únicamente para Colombia.\",\r\n    \"image\": \"https://www.freepng.es/png-7trifj/\"\r\n    \r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/proveedores",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"proveedores"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": "{\r\n    \r\n    \"nombre\": \"casaTrajes\",\r\n    \"tipoProveedor\": \"trajes\",\r\n    \"description\": \"trajes de calidad\",\r\n    \"image\": \"\"\r\n}"
+				}
+			]
+		},
+		{
+			"name": "crear servicio",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var data = pm.response.json()\r",
+							"pm.environment.set(\"servicio_id_1\", data.id);\r",
+							"\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"   pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"nombre\": \"Crepes&Waffles\",\r\n    \"tipoServicio\": \"eventos\",\r\n    \"precio\": \"2500000\",\r\n    \"description\": \"¡Una pizca de amor donde quiera que vayas! En Crepes&Waffles queremos llevar arte transformado alimento a cada lugar. Comunícate con nuestro equipo de eventos para proponer una solución a tu solicitud y poder llevar nuestro carretino a: Ferias, Eventos culturales, Fiestas y Cumpleaños. Información válida únicamente para Colombia.\",\r\n    \"image\": \"https://www.freepng.es/png-7trifj/\",\r\n    \"proveedor\":{\"id\": {{proveedor_id_1}}\r\n    },\r\n    \"paquetes\":[]\r\n\r\n    \r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/servicios",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"servicios"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "crear servicio",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/servicios",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"servicios"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": "{\r\n    \"nombre\": \"Crepes&Waffles\",\r\n    \"tipoServicio\": \"eventos\",\r\n    \"precio\": \"2500000\",\r\n    \"description\": \"¡Una pizca de amor donde quiera que vayas! En Crepes&Waffles queremos llevar arte transformado alimento a cada lugar. Comunícate con nuestro equipo de eventos para proponer una solución a tu solicitud y poder llevar nuestro carretino a: Ferias, Eventos culturales, Fiestas y Cumpleaños. Información válida únicamente para Colombia.\",\r\n    \"image\": \"https://www.freepng.es/png-7trifj/\",\r\n    \"proveedor\":{\"id\": {{proveedor_id}}\r\n    },\r\n    \"paquetes\":[]\r\n\r\n    \r\n}"
+				}
+			]
+		},
+		{
+			"name": "Agregar proveedor a servicio",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/servicios/{{servicio_id_1}}/proveedores/{{proveedor_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"servicios",
+						"{{servicio_id_1}}",
+						"proveedores",
+						"{{proveedor_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Agregar proveedor a servicio",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/servicios/servicio_id/proveedores/proveedor_id_1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"servicios",
+								"servicio_id",
+								"proveedores",
+								"proveedor_id_1"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": "{\r\n    \"id\":1,\r\n    \"nombre\": \"Colombina S.A\",\r\n    \"tipoProveedor\": \"comidas\",\r\n    \"description\": \"COLOMBINA S.A. tiene cuatro canales de distribución; el canal tradicional que son las tiendas; el canal de autoservicios que son las grandes superficies (supermercados); puntos de venta directos de COLOMBINA S.A. En las principales ciudades de Colombia; y los distribuidores que se encargan de atender los puntos de venta donde la red de distribución propia de la Compañía no tiene cubrimiento.,\r\n    \"image\": \"https://www.freepng.es/png-7trifj/\",\r\n    \"ubicaciones\": [],\r\n    \"comentarios\": [],\r\n    \"servicios\": [\r\n        {\r\n        \"id\":2,\r\n    \"nombre\": \"Crepes&Waffles\",\r\n    \"tipoServicio\": \"eventos\",\r\n    \"precio\": \"2500000\",\r\n    \"description\": \"¡Una pizca de amor donde quiera que vayas! En Crepes&Waffles queremos llevar arte transformado alimento a cada lugar. Comunícate con nuestro equipo de eventos para proponer una solución a tu solicitud y poder llevar nuestro carretino a: Ferias, Eventos culturales, Fiestas y Cumpleaños. Información válida únicamente para Colombia.\",\r\n    \"image\": \"https://es.m.wikipedia.org/wiki/Archivo:Colombina.png\"\r\n        }\r\n    ]\r\n    }"
+				}
+			]
+		},
+		{
+			"name": "agregar proveedor no existente a servicio",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"PROVEEDOR_NOT_FOUND\");\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/servicios/{{servicio_id_1}}/proveedores/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"servicios",
+						"{{servicio_id_1}}",
+						"proveedores",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "agregar proveedor no existente a servicio",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/servicios/servicio_id/proveedores/0",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"servicios",
+								"servicio_id",
+								"proveedores",
+								"0"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"message\": \"The proveedor with the given id was not found\"\r\n    }\r\n}"
+				}
+			]
+		},
+		{
+			"name": "obtener un proveedor de un sevicio",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/servicios/{{servicio_id_1}}/proveedores/{{proveedor_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"servicios",
+						"{{servicio_id_1}}",
+						"proveedores",
+						"{{proveedor_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "obtener un proveedor de un sevicio",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/servicios/servicio_id/proveedores/proveedor_id_1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"servicios",
+								"servicio_id",
+								"proveedores",
+								"proveedor_id_1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": "{\r\n    \"id\":1,\r\n    \"nombre\": \"Colombina S.A\",\r\n    \"tipoProveedor\": \"comidas\",\r\n    \"description\": \"COLOMBINA S.A. tiene cuatro canales de distribución; el canal tradicional que son las tiendas; el canal de autoservicios que son las grandes superficies (supermercados); puntos de venta directos de COLOMBINA S.A. En las principales ciudades de Colombia; y los distribuidores que se encargan de atender los puntos de venta donde la red de distribución propia de la Compañía no tiene cubrimiento.,\r\n    \"image\": \"https://www.freepng.es/png-7trifj/\",\r\n    \"ubicqciones\": [],\r\n    \"comentarios\": [],\r\n    \"servicios\": [\r\n        {\r\n        \"id\":2,\r\n    \"nombre\": \"Crepes&Waffles\",\r\n    \"tipoServicio\": \"eventos\",\r\n    \"precio\": \"2500000\",\r\n    \"description\": \"¡Una pizca de amor donde quiera que vayas! En Crepes&Waffles queremos llevar arte transformado alimento a cada lugar. Comunícate con nuestro equipo de eventos para proponer una solución a tu solicitud y poder llevar nuestro carretino a: Ferias, Eventos culturales, Fiestas y Cumpleaños. Información válida únicamente para Colombia.\",\r\n    \"image\": \"https://es.m.wikipedia.org/wiki/Archivo:Colombina.png\"\r\n        }\r\n    ]\r\n    }"
+				}
+			]
+		},
+		{
+			"name": "obtener un proveedor que no existe de un servicio",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"PROVEEDOR_NOT_FOUND\");\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/servicios/{{servicio_id_1}}/proveedores/0",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"servicios",
+						"{{servicio_id_1}}",
+						"proveedores",
+						"0"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "obtener un proveedor que no existe de un servicio",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/servicios/servicio_id/proveedores/0",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"servicios",
+								"servicio_id",
+								"proveedores",
+								"0"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": "{\r\n    \"apierror\": {\r\n        \"status\": \"NOT_FOUND\",\r\n        \"message\": \"The proveedor with the given id was not found\"\r\n    }\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Obtener un proveedor que no está asociado a un servicio",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 412\", function () {\r",
+							"   pm.response.to.have.status(412);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"The proveedor is not associated to the servicio\");\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/servicios/{{servicio_id_1}}/proveedores/{{proveedor_id_2}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"servicios",
+						"{{servicio_id_1}}",
+						"proveedores",
+						"{{proveedor_id_2}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Obtener un proveedor que no está asociado a un servicio",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/servicios/{{servicio_id_1}}/proveedores/{{proveedor_id_2}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"servicios",
+								"{{servicio_id_1}}",
+								"proveedores",
+								"{{proveedor_id_2}}"
+							]
+						}
+					},
+					"status": "Precondition Failed",
+					"code": 412,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": "{\r\n    \"apierror\": {\r\n        \"status\": \"PRECONDITION_FAILED\",\r\n        \"timestamp\": \"21-02-2023 10:19:03\",\r\n        \"message\": \"The proveedor is not associated to the servicio\"\r\n    }\r\n}"
+				}
+			]
+		},
+		{
+			"name": "obtener los proveedores de un servicio",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('Number of books > ' + 0, function () {\r",
+							"   var data = pm.response.json()\r",
+							"   pm.expect(data.length).to.greaterThan(0)\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"   pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/servicios/{{servicio_id_1}}/proveedores",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"servicios",
+						"{{servicio_id_1}}",
+						"proveedores"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "obtener los proveedores de un servicio",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/servicios/servicio_id/proveedores",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"servicios",
+								"servicio_id",
+								"proveedores"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": "{\r\n    \"id\":1,\r\n    \"nombre\": \"Colombina S.A\",\r\n    \"tipoProveedor\": \"comidas\",\r\n    \"description\": \"COLOMBINA S.A. tiene cuatro canales de distribución; el canal tradicional que son las tiendas; el canal de autoservicios que son las grandes superficies (supermercados); puntos de venta directos de COLOMBINA S.A. En las principales ciudades de Colombia; y los distribuidores que se encargan de atender los puntos de venta donde la red de distribución propia de la Compañía no tiene cubrimiento.,\r\n    \"image\": \"https://www.freepng.es/png-7trifj/\",\r\n    \"ubicqciones\": [],\r\n    \"comentarios\": [],\r\n    \"servicios\": [\r\n        {\r\n        \"id\":2,\r\n    \"nombre\": \"Crepes&Waffles\",\r\n    \"tipoServicio\": \"eventos\",\r\n    \"precio\": \"2500000\",\r\n    \"description\": \"¡Una pizca de amor donde quiera que vayas! En Crepes&Waffles queremos llevar arte transformado alimento a cada lugar. Comunícate con nuestro equipo de eventos para proponer una solución a tu solicitud y poder llevar nuestro carretino a: Ferias, Eventos culturales, Fiestas y Cumpleaños. Información válida únicamente para Colombia.\",\r\n    \"image\": \"https://es.m.wikipedia.org/wiki/Archivo:Colombina.png\"\r\n        }\r\n    ]\r\n    }"
+				}
+			]
+		},
+		{
+			"name": "Borrar un proveedor de un servicio",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/servicios/{{servicio_id_1}}/proveedores/{{proveedor_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"servicios",
+						"{{servicio_id_1}}",
+						"proveedores",
+						"{{proveedor_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un proveedor de un servicio",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/servicios/servicio_id/proveedores{proveedores_id_2}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"servicios",
+								"servicio_id",
+								"proveedores{proveedores_id_2}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Borrar un proveedor a un servicio que no existe",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"   pm.response.to.have.status(404);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Get expected error message\", function () {\r",
+							"   var data = pm.response.json();\r",
+							"   pm.expect(data.apierror.message).to.eql(\"SERVICIO_NOT_FOUND\");\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/servicios/0/proveedores/{{proveedor_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"servicios",
+						"0",
+						"proveedores",
+						"{{proveedor_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un proveedor a un servicio que no existe",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/servicios/0/proveedore/{proveedores_id_2}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"servicios",
+								"0",
+								"proveedore",
+								"{proveedores_id_2}"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Borrar un proveedor",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/proveedores/{{proveedor_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"proveedores",
+						"{{proveedor_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar un proveedor que no existe de un servicio",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/proveedores/proveedor_id_1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"proveedores",
+								"proveedor_id_1"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		},
+		{
+			"name": "Borrar servicio",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 204\", function () {\r",
+							"   pm.response.to.have.status(204);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/servicios/{{servicio_id_1}}",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"servicios",
+						"{{servicio_id_1}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Borrar servicio",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/servicios/{servicio_id_1}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"servicios",
+								"{servicio_id_1}"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": "Text",
+					"header": [],
+					"cookie": [],
+					"body": ""
+				}
+			]
+		}
+	]
+}

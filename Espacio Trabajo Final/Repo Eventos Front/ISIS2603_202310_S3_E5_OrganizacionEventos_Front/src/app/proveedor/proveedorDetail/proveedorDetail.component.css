@@ -1,0 +1,20 @@
+img {
+  height: 200%;
+  width: 200%;
+  max-width: 200px;
+}
+
+.rating .fa {
+  color: gold;
+}
+
+.rating-stars {
+  color: #FFD700; /* Color de las estrellas */
+}
+
+.star {
+  display: inline-block;
+  width: 20px; /* Ancho de cada estrella */
+  height: 20px; /* Altura de cada estrella */
+  background-size: cover;
+}
